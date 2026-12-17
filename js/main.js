@@ -41,7 +41,10 @@ function addContact() {
         group: groupInput.value,
         notes: notesInput.value,
         isFavorite: isFavoriteInput.checked,
-        isEmergency: isEmergencyInput.checked
+        isEmergency: isEmergencyInput.checked,
+        photo: photoInput.files[0]
+            ? "./images/" + photoInput.files[0].name
+            : ""
     };
 
     contacts.push(contactObject)
@@ -78,7 +81,10 @@ function displayContacts() {
 
                 <div class="contact-header">
                     <div class="contact-avatar bg-primary ${contacts[i].isFavorite ? "favorite" : ""} ${contacts[i].isEmergency ? "emergency" : ""}">
-                        ${contacts[i].name.charAt(0).toUpperCase()}
+                        ${contacts[i].photo
+                ? `<img src="${contacts[i].photo}" alt="${contacts[i].name}">`
+                : contacts[i].name.charAt(0).toUpperCase()
+            }
                     </div>
 
                     <div class="contact-info">
@@ -161,7 +167,10 @@ function displayContacts() {
                 <div class="sidebar-contact-card">
 
                     <div class="sidebar-contact-avatar" style="background: #3b82f6">
-                        ${contacts[i].name.charAt(0).toUpperCase()}
+                        ${contacts[i].photo
+                    ? `<img src="${contacts[i].photo}" alt="${contacts[i].name}">`
+                    : contacts[i].name.charAt(0).toUpperCase()
+                }
                     </div>
 
                     <div class="sidebar-contact-info">
@@ -186,7 +195,10 @@ function displayContacts() {
                 <div class="sidebar-contact-card">
 
                     <div class="sidebar-contact-avatar" style="background: #ef4444">
-                        ${contacts[i].name.charAt(0).toUpperCase()}
+                        ${contacts[i].photo
+                    ? `<img src="${contacts[i].photo}" alt="${contacts[i].name}">`
+                    : contacts[i].name.charAt(0).toUpperCase()
+                }
                     </div>
 
                     <div class="sidebar-contact-info">
@@ -318,7 +330,10 @@ function updateContact() {
         group: groupInput.value,
         notes: notesInput.value,
         isFavorite: isFavoriteInput.checked,
-        isEmergency: isEmergencyInput.checked
+        isEmergency: isEmergencyInput.checked,
+        photo: photoInput.files[0]
+            ? "./images/" + photoInput.files[0].name
+            : contacts[updateIndex].photo || ""
     }
 
     contacts.splice(updateIndex, 1, updatedContact)
